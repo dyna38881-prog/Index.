@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Mutiara Bunda — Sampolawa, Buton Selatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1B5E20;
+    --green-mid:#3FA34D;
+    --green-bright:#66D06B;
+    --yellow-bright:#FFE000;
+    --yellow-gold:#FFB300;
+    --cream:#FFFDF0;
+    --ink:#1E3A22;
+    --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo-text{font-family:'Baloo 2', cursive;}
+
+  /* Scalloped divider - signature element (like paper craft edge kids use in TK) */
+  .scallop{
+    width:100%;
+    height:36px;
+    background-repeat:repeat-x;
+    background-size:44px 36px;
+  }
+  .scallop-down-green{
+    background-image:radial-gradient(circle at 22px 0, transparent 21px, var(--green-mid) 22px);
+    background-color:var(--cream);
+  }
+  .scallop-down-yellow{
+    background-image:radial-gradient(circle at 22px 0, transparent 21px, var(--yellow-bright) 22px);
+    background-color:var(--paper);
+  }
+  .scallop-up-green{
+    transform:rotate(180deg);
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--green-deep);
+    padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand svg{width:42px; height:42px; flex-shrink:0;}
+  .brand-text{color:#fff; line-height:1.1;}
+  .brand-text .name{font-size:1.25rem; font-weight:700; color:var(--yellow-bright);}
+  .brand-text .sub{font-size:0.7rem; color:#dff5df; letter-spacing:0.5px;}
+  nav{display:flex; gap:4px;}
+  nav a{
+    color:#fff; text-decoration:none; font-weight:600; font-size:0.92rem;
+    padding:8px 14px; border-radius:20px; transition:all .2s;
+  }
+  nav a:hover, nav a:focus-visible{background:var(--green-mid); color:#fff;}
+  .btn-daftar-nav{
+    background:var(--yellow-bright)!important; color:var(--green-deep)!important;
+  }
+  @media (max-width:820px){ nav{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg, var(--green-deep) 0%, var(--green-mid) 55%, var(--green-bright) 100%);
+    padding:70px 24px 90px;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1080px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:860px){ .hero-inner{grid-template-columns:1fr;} }
+  .eyebrow{
+    display:inline-block; background:var(--yellow-bright); color:var(--green-deep);
+    font-weight:700; font-size:0.8rem; padding:6px 16px; border-radius:20px;
+    margin-bottom:18px; transform:rotate(-2deg);
+  }
+  .hero h1{
+    color:#fff; font-size:2.6rem; line-height:1.15; margin-bottom:14px;
+    text-shadow:2px 2px 0 rgba(0,0,0,0.12);
+  }
+  .hero h1 span{color:var(--yellow-bright);}
+  .hero p{color:#eafbe8; font-size:1.05rem; max-width:480px; margin-bottom:26px;}
+  .hero .addr{
+    color:#fff; font-weight:600; font-size:0.95rem; margin-bottom:28px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px; border-radius:40px; font-weight:700; font-size:1rem;
+    text-decoration:none; border:none; cursor:pointer; transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--yellow-bright); color:var(--green-deep); box-shadow:0 6px 0 var(--yellow-gold);}
+  .btn-primary:active{transform:translateY(0); box-shadow:0 2px 0 var(--yellow-gold);}
+  .btn-outline{background:transparent; color:#fff; border:2px solid #fff;}
+
+  .hero-art{position:relative; height:320px;}
+  .float{position:absolute; animation:bob 4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+
+  /* SECTION shells */
+  section{padding:64px 24px;}
+  .container{max-width:1080px; margin:0 auto;}
+  .section-head{text-align:center; margin-bottom:44px;}
+  .section-head .tag{
+    color:var(--green-mid); font-weight:700; letter-spacing:1px; font-size:0.85rem; text-transform:uppercase;
+  }
+  .section-head h2{font-size:2rem; color:var(--green-deep); margin-top:6px;}
+  .section-head .underline{
+    width:70px; height:6px; background:var(--yellow-bright); border-radius:6px; margin:14px auto 0;
+  }
+
+  /* VISI MISI */
+  .vm-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:760px){ .vm-grid{grid-template-columns:1fr;} }
+  .vm-card{
+    background:#fff; border-radius:24px; padding:32px;
+    border:3px solid var(--green-bright);
+    box-shadow:8px 8px 0 rgba(63,163,77,0.15);
+  }
+  .vm-card h3{color:var(--green-deep); font-size:1.4rem; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .vm-card p{line-height:1.7;}
+  .vm-card ol{padding-left:20px; line-height:1.9;}
+  .vm-card ol li::marker{color:var(--yellow-gold); font-weight:700;}
+
+  /* PROGRAM */
+  .prog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:860px){ .prog-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .prog-grid{grid-template-columns:1fr;} }
+  .prog-card{
+    background:#fff; border-radius:20px; padding:26px 22px; text-align:center;
+    box-shadow:0 6px 18px rgba(27,94,32,0.1);
+    border-bottom:6px solid var(--yellow-bright);
+    transition:transform .2s;
+  }
+  .prog-card:hover{transform:translateY(-6px);}
+  .prog-card .icon{
+    width:64px; height:64px; margin:0 auto 14px;
+    background:var(--green-bright); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .prog-card h4{color:var(--green-deep); margin-bottom:8px; font-size:1.05rem; font-family:'Baloo 2';}
+  .prog-card p{font-size:0.9rem; line-height:1.5; color:#3d5a41;}
+
+  /* GALERI (illustrations) */
+  .galeri-section{background:var(--green-deep);}
+  .galeri-section .section-head .tag{color:var(--yellow-bright);}
+  .galeri-section .section-head h2{color:#fff;}
+  .gal-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  @media (max-width:820px){ .gal-grid{grid-template-columns:repeat(2,1fr);} }
+  .gal-card{
+    aspect-ratio:1; border-radius:20px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .gal-card svg{width:100%; height:100%;}
+  .gal-note{color:#dff5df; text-align:center; font-size:0.85rem; margin-top:20px; font-style:italic;}
+
+  /* BIAYA */
+  .biaya-wrap{display:grid; grid-template-columns:1.3fr 1fr; gap:32px;}
+  @media (max-width:860px){ .biaya-wrap{grid-template-columns:1fr;} }
+  table.biaya{width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(27,94,32,0.08);}
+  table.biaya th{background:var(--green-mid); color:#fff; padding:14px 18px; text-align:left; font-size:0.95rem;}
+  table.biaya td{padding:14px 18px; border-bottom:1px solid #eef5ec; font-size:0.95rem;}
+  table.biaya tr:last-child td{border-bottom:none;}
+  table.biaya td.harga{font-weight:700; color:var(--green-deep); white-space:nowrap;}
+  .note-box{
+    background:var(--yellow-bright); border-radius:16px; padding:22px; align-self:start;
+  }
+  .note-box h4{color:var(--green-deep); margin-bottom:8px; font-family:'Baloo 2';}
+  .note-box p{font-size:0.88rem; line-height:1.6; color:#4a3d00;}
+
+  /* PERSYARATAN */
+  .syarat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:700px){ .syarat-grid{grid-template-columns:1fr;} }
+  .syarat-item{
+    display:flex; gap:14px; align-items:flex-start;
+    background:#fff; padding:18px 20px; border-radius:14px;
+    border-left:5px solid var(--green-bright);
+  }
+  .syarat-item .num{
+    width:30px; height:30px; border-radius:50%; background:var(--green-deep); color:var(--yellow-bright);
+    display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; font-family:'Baloo 2';
+  }
+
+  /* KONTAK / CTA */
+  .cta-section{
+    background:linear-gradient(120deg, var(--yellow-bright), var(--yellow-gold));
+    text-align:center; padding:70px 24px;
+  }
+  .cta-section h2{color:var(--green-deep); font-size:2rem; margin-bottom:10px;}
+  .cta-section p{color:#5a4600; margin-bottom:30px; font-size:1.05rem;}
+  .kontak-info{
+    display:flex; justify-content:center; gap:36px; flex-wrap:wrap; margin-top:36px;
+  }
+  .kontak-item{color:var(--green-deep); font-weight:600; display:flex; align-items:center; gap:8px;}
+
+  footer{
+    background:var(--green-deep); color:#dff5df; text-align:center;
+    padding:26px; font-size:0.85rem;
+  }
+  footer strong{color:var(--yellow-bright);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FFE000"/><path d="M50 18 C60 30 60 45 50 58 C40 45 40 30 50 18Z" fill="#3FA34D"/><circle cx="50" cy="66" r="10" fill="#1B5E20"/></svg>
+    <div class="brand-text">
+      <div class="name">TK Mutiara Bunda</div>
+      <div class="sub">Sampolawa · Buton Selatan</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#visi-misi">Visi &amp; Misi</a>
+    <a href="#program">Program</a>
+    <a href="#biaya">Biaya</a>
+    <a href="#syarat">Syarat</a>
+    <a href="#kontak">Kontak</a>
+    <a href="https://forms.gle/1oB7qABv7pRyha3X9" target="_blank" rel="noopener" class="btn-daftar-nav">Daftar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Penerimaan Murid Baru Dibuka!</span>
+      <h1>Tumbuh Ceria, Belajar <span>Bersama Cinta</span> di TK Mutiara Bunda</h1>
+      <p>Sekolah taman kanak-kanak yang islami, menyenangkan, dan penuh kehangatan untuk membentuk anak cerdas, mandiri, dan berakhlak mulia sejak usia dini.</p>
+      <div class="addr">📍 Jln. Jaya Bakti, Kecamatan Sampolawa, Buton Selatan</div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://forms.gle/1oB7qABv7pRyha3X9" target="_blank" rel="noopener">📝 Daftar Sekarang</a>
+        <a class="btn btn-outline" href="#program">Lihat Program</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="float" style="left:10%; top:0; animation-delay:0s;" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="#FFE000" opacity="0.9"/><circle cx="45" cy="50" r="6" fill="#1B5E20"/><circle cx="75" cy="50" r="6" fill="#1B5E20"/><path d="M40 72 Q60 90 80 72" stroke="#1B5E20" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      <svg class="float" style="right:5%; top:40px; animation-delay:1s;" width="90" height="90" viewBox="0 0 90 90"><rect x="10" y="10" width="70" height="70" rx="16" fill="#66D06B"/><text x="45" y="58" font-size="40" text-anchor="middle" fill="#fff" font-family="Baloo 2">A</text></svg>
+      <svg class="float" style="left:35%; bottom:10px; animation-delay:2s;" width="100" height="100" viewBox="0 0 100 100"><path d="M50 10 L60 40 L92 40 L66 58 L76 90 L50 70 L24 90 L34 58 L8 40 L40 40 Z" fill="#FFB300"/></svg>
+      <svg class="float" style="right:20%; bottom:0; animation-delay:0.5s;" width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#fff"/><path d="M40 10 A30 30 0 0 1 40 70" fill="#3FA34D"/></svg>
+    </div>
+  </div>
+</section>
+<div class="scallop scallop-down-green"></div>
+
+<section id="visi-misi">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Tentang Kami</span>
+      <h2>Visi &amp; Misi</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <h3>🌱 Visi</h3>
+        <p>Menjadi lembaga pendidikan anak usia dini yang unggul dalam membentuk generasi yang cerdas, kreatif, mandiri, dan berakhlak mulia, berlandaskan iman dan taqwa kepada Allah SWT.</p>
+      </div>
+      <div class="vm-card">
+        <h3>🌻 Misi</h3>
+        <ol>
+          <li>Menyelenggarakan pendidikan anak usia dini yang islami, menyenangkan, dan berkualitas.</li>
+          <li>Mengembangkan potensi anak secara optimal melalui pembelajaran "bermain sambil belajar".</li>
+          <li>Menumbuhkan karakter mandiri, disiplin, dan percaya diri sejak usia dini.</li>
+          <li>Menjalin kerja sama erat antara sekolah, orang tua, dan masyarakat.</li>
+          <li>Menciptakan lingkungan belajar yang aman, nyaman, dan ramah anak.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop scallop-down-yellow"></div>
+<section id="program" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Unggulan</span>
+      <h2>Program Unggulan</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="icon">🕌</div>
+        <h4>Tahfidz &amp; Pembiasaan Islami</h4>
+        <p>Hafalan surah-surah pendek, doa harian, dan praktik ibadah sehari-hari.</p>
+      </div>
+      <div class="prog-card">
+        <div class="icon">🔤</div>
+        <h4>Calistung Dini</h4>
+        <p>Pengenalan membaca, menulis, dan berhitung permulaan dengan cara menyenangkan.</p>
+      </div>
+      <div class="prog-card">
+        <div class="icon">🎨</div>
+        <h4>Sentra Bermain Kreatif</h4>
+        <p>Kegiatan seni, musik, serta motorik halus dan kasar melalui bermain.</p>
+      </div>
+      <div class="prog-card">
+        <div class="icon">🌍</div>
+        <h4>English for Kids</h4>
+        <p>Pengenalan kosakata bahasa Inggris dasar sejak usia dini.</p>
+      </div>
+      <div class="prog-card">
+        <div class="icon">🤸</div>
+        <h4>Ekstrakurikuler</h4>
+        <p>Menari, mewarnai, dan outbound/olahraga ringan untuk melatih motorik.</p>
+      </div>
+      <div class="prog-card">
+        <div class="icon">👨‍👩‍👧</div>
+        <h4>Parenting Class</h4>
+        <p>Kelas edukasi rutin bagi orang tua tentang tumbuh kembang anak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop scallop-down-green"></div>
+<section class="galeri-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Galeri</span>
+      <h2>Keceriaan di TK Mutiara Bunda</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-card" style="background:#FFE000;">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="70" r="40" fill="#fff5cc"/><circle cx="85" cy="65" r="5" fill="#1B5E20"/><circle cx="115" cy="65" r="5" fill="#1B5E20"/><path d="M80 85 Q100 100 120 85" stroke="#1B5E20" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="60" y="110" width="80" height="70" rx="20" fill="#3FA34D"/></svg>
+      </div>
+      <div class="gal-card" style="background:#66D06B;">
+        <svg viewBox="0 0 200 200"><rect x="30" y="120" width="140" height="20" rx="10" fill="#fff"/><rect x="45" y="60" width="30" height="60" rx="6" fill="#FFE000"/><rect x="85" y="40" width="30" height="80" rx="6" fill="#FFB300"/><rect x="125" y="70" width="30" height="50" rx="6" fill="#1B5E20"/></svg>
+      </div>
+      <div class="gal-card" style="background:#FFB300;">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="#fff" opacity="0.9"/><path d="M100 40 L112 80 L155 80 L120 105 L133 145 L100 120 L67 145 L80 105 L45 80 L88 80 Z" fill="#3FA34D"/></svg>
+      </div>
+      <div class="gal-card" style="background:#1B5E20;">
+        <svg viewBox="0 0 200 200"><circle cx="70" cy="80" r="30" fill="#FFE000"/><circle cx="130" cy="80" r="30" fill="#66D06B"/><rect x="55" y="110" width="90" height="60" rx="18" fill="#fff"/></svg>
+      </div>
+    </div>
+    <p class="gal-note">*Ilustrasi bertema — foto kegiatan asli murid akan ditambahkan (dengan izin orang tua).</p>
+  </div>
+</section>
+
+<section id="biaya" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Investasi Pendidikan</span>
+      <h2>Biaya Pendaftaran</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="biaya-wrap">
+      <table class="biaya">
+        <tr><th>Komponen</th><th>Estimasi Biaya</th></tr>
+        <tr><td>Uang Pendaftaran</td><td class="harga">Rp 150.000</td></tr>
+        <tr><td>Uang Pangkal (sekali bayar)</td><td class="harga">Rp 750.000</td></tr>
+        <tr><td>SPP Bulanan</td><td class="harga">Rp 100.000</td></tr>
+        <tr><td>Seragam &amp; Perlengkapan Belajar</td><td class="harga">Rp 300.000</td></tr>
+      </table>
+      <div class="note-box">
+        <h4>💡 Catatan</h4>
+        <p>Angka di atas adalah <strong>contoh estimasi</strong>. Silakan sesuaikan dengan kebijakan biaya resmi TK Mutiara Bunda sebelum dipublikasikan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop scallop-down-yellow"></div>
+<section id="syarat">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Ketentuan</span>
+      <h2>Persyaratan Pendaftaran</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="syarat-grid">
+      <div class="syarat-item"><div class="num">1</div><div>Fotokopi Akta Kelahiran anak (2 lembar)</div></div>
+      <div class="syarat-item"><div class="num">2</div><div>Fotokopi Kartu Keluarga (2 lembar)</div></div>
+      <div class="syarat-item"><div class="num">3</div><div>Fotokopi KTP Orang Tua/Wali (2 lembar)</div></div>
+      <div class="syarat-item"><div class="num">4</div><div>Pas foto anak ukuran 3x4 (2 lembar)</div></div>
+      <div class="syarat-item"><div class="num">5</div><div>Mengisi formulir pendaftaran online</div></div>
+      <div class="syarat-item"><div class="num">6</div><div>Usia minimal 4 tahun (Kelompok A) / 5 tahun (Kelompok B)</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="kontak">
+  <h2>Yuk, Daftarkan Ananda Sekarang!</h2>
+  <p>Kuota kelas terbatas — isi formulir pendaftaran online melalui tombol di bawah ini.</p>
+  <a class="btn btn-primary" style="background:var(--green-deep); color:#fff; box-shadow:0 6px 0 #113a14;" href="https://forms.gle/1oB7qABv7pRyha3X9" target="_blank" rel="noopener">📝 Isi Formulir Pendaftaran</a>
+  <div class="kontak-info">
+    <div class="kontak-item">📞 0858-4977-1460</div>
+    <div class="kontak-item">📍 Jln. Jaya Bakti, Kec. Sampolawa, Buton Selatan</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <strong>TK Mutiara Bunda</strong> — Sampolawa, Buton Selatan. Dibuat dengan ❤️ untuk generasi cerdas dan berakhlak mulia.
+</footer>
+
+</body>
+</html>
